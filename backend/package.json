@@ -1,6 +1,7 @@
 {
   "name": "orkestral-stripe-service",
   "version": "0.0.0",
+  "type" : "module",
   "description": "Orkestral Stripe Service",
   "main": "index.js",
   "scripts": {
