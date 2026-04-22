@@ -1,0 +1,17 @@
+{
+  "name": "orkestral-stripe-service",
+  "version": "0.0.0",
+  "description": "Orkestral Stripe Service",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node index.js"
+  },
+  "author": "Orkestral",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "stripe": "^22.0.2"
+  }
+}
