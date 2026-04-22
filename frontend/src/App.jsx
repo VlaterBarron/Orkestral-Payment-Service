@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './App.css';
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:3000";
+const API_V0_STRIPE = import.meta.env.VITE_API_V0_STRIPE;
 
 const ProductDisplay = () => (
   <section>
@@ -12,7 +13,7 @@ const ProductDisplay = () => (
         <h5>MX$299.00 / month</h5>
       </div>
     </div>
-    <form action={`${BACKEND_URL}/create-checkout-session`} method="POST">
+    <form action={`${BACKEND_URL}${API_V0_STRIPE}/create-checkout-session`} method="POST">
       {/* Add a hidden field with the lookup_key of your Price */}
       <input type="hidden" name="lookup_key" value="Premium_plan-6d48a80" />
       <button id="checkout-and-portal-button" type="submit">
@@ -31,7 +32,7 @@ const SuccessDisplay = ({ sessionId }) => {
           <h3>Subscription to Premium plan successful!</h3>
         </div>
       </div>
-      <form action={`${BACKEND_URL}/create-portal-session`} method="POST">
+      <form action={`${BACKEND_URL}${API_V0_STRIPE}/create-portal-session`} method="POST">
         <input
           type="hidden"
           id="session-id"
