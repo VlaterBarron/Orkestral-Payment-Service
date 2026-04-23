@@ -1,12 +1,12 @@
 {
   "name": "orkestral-stripe-service",
   "version": "0.0.0",
-  "type" : "module",
+  "type": "module",
   "description": "Orkestral Stripe Service",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "node index.js"
+    "dev": "tsx watch index.ts"
   },
   "author": "Orkestral",
   "license": "ISC",
@@ -14,5 +14,13 @@
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "stripe": "^22.0.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.6.0",
+    "@types/stripe": "^8.0.416",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
   }
 }

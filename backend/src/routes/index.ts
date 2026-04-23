@@ -1,6 +1,6 @@
 import express from 'express';
-import stripeRouter from './stripeRouter.js';
-import webhookRouter from './webhookRouter.js';
+import stripeRouter from './stripeRouter.ts';
+import webhookRouter from './webhookRouter.ts';
 
 const rootRouter = express.Router();
 rootRouter.use('/stripe', stripeRouter);

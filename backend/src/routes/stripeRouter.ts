@@ -13,11 +13,16 @@ stripeRouter.post('/create-checkout-session', async (req, res) => {
     lookup_keys: [req.body.lookup_key],
     expand: ['data.product'],
   });
+
+  if(!prices || !prices.data || prices.data.length === 0) {
+    return res.status(400).json({ error: 'Price not found' });
+  }
+
   const session = await stripe.checkout.sessions.create({
     billing_address_collection: 'auto',
     line_items: [
       {
-        price: prices.data[0].id,
+        price: prices.data[0]!.id,
         // For usage-based billing, don't pass quantity
         quantity: 1,
 
@@ -30,7 +35,7 @@ stripeRouter.post('/create-checkout-session', async (req, res) => {
     },
   });
 
-  res.redirect(303, session.url);
+  res.redirect(303, session.url!);
 });
 
 stripeRouter.post('/create-portal-session', async (req, res) => {
@@ -44,7 +49,7 @@ stripeRouter.post('/create-portal-session', async (req, res) => {
   const returnUrl = YOUR_DOMAIN;
 
   const portalSession = await stripe.billingPortal.sessions.create({
-    customer_account: checkoutSession.customer_account,
+    customer_account: checkoutSession.customer_account!,
     return_url: returnUrl,
   });
 

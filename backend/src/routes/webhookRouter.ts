@@ -2,7 +2,6 @@ import express from 'express';
 const webhookRouter = express.Router();
 import Stripe from 'stripe';
 
-const stripeRouter = express.Router();
 const STRIPE_API_KEY = process.env.STRIPE_API_KEY || "";
 const stripe = new Stripe(STRIPE_API_KEY);
 
@@ -10,7 +9,7 @@ webhookRouter.post(
   '/',
   express.raw({ type: 'application/json' }),
   (request, response) => {
-    let event = request.body;
+    let event : Stripe.Event = request.body;
     // Replace this endpoint secret with your endpoint's unique secret
     // If you are testing with the CLI, find the secret by running 'stripe listen'
     // If you are using an endpoint defined with the API or dashboard, look in your webhook settings
@@ -20,14 +19,14 @@ webhookRouter.post(
     // Otherwise use the basic event deserialized with JSON.parse
     if (endpointSecret) {
       // Get the signature sent by Stripe
-      const signature = request.headers['stripe-signature'];
+      const signature = request.headers['stripe-signature']?.toString() || '';
       try {
         event = stripe.webhooks.constructEvent(
           request.body,
           signature,
           endpointSecret
         );
-      } catch (err) {
+      } catch (err:any) {
         console.log(`⚠️  Webhook signature verification failed.`, err.message);
         return response.sendStatus(400);
       }
