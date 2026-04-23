@@ -1,5 +1,5 @@
 import express from 'express';
-import rootRouter from './routes/index.js';
+import rootRouter from './routes/index.ts';
 
 const app = express();
 const PATH = '/api/v0';
