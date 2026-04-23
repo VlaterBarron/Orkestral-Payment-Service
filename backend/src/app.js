@@ -6,7 +6,8 @@ const PATH = '/api/v0';
 
 app.use(express.static('public'));
 app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
 app.use(PATH, rootRouter);
+app.use(express.json());
+
 
 export default app;

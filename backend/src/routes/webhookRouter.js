@@ -1,8 +1,13 @@
 import express from 'express';
 const webhookRouter = express.Router();
+import Stripe from 'stripe';
+
+const stripeRouter = express.Router();
+const STRIPE_API_KEY = process.env.STRIPE_API_KEY || "";
+const stripe = new Stripe(STRIPE_API_KEY);
 
 webhookRouter.post(
-  '/webhook',
+  '/',
   express.raw({ type: 'application/json' }),
   (request, response) => {
     let event = request.body;
@@ -10,7 +15,7 @@ webhookRouter.post(
     // If you are testing with the CLI, find the secret by running 'stripe listen'
     // If you are using an endpoint defined with the API or dashboard, look in your webhook settings
     // at https://dashboard.stripe.com/webhooks
-    const endpointSecret = 'whsec_12345';
+    const endpointSecret = process.env.WEBHOOK_SECRET;
     // Only verify the event if you have an endpoint secret defined.
     // Otherwise use the basic event deserialized with JSON.parse
     if (endpointSecret) {
@@ -64,6 +69,9 @@ webhookRouter.post(
         console.log(`Active entitlement summary updated for ${subscription}.`);
         // Then define and call a method to handle active entitlement summary updated
         // handleEntitlementUpdated(subscription);
+        break;
+      case 'checkout.session.completed':
+        console.log("Checkout session completed!!")
         break;
       default:
         // Unexpected event type
